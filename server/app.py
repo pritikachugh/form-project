@@ -9,6 +9,10 @@ app = Flask(__name__, static_folder="../client", static_url_path="")
 client = MongoClient(os.getenv("MONGO_URI"))
 db = client["formapp"]
 
+from routes.user_routes import user_bp
+app.register_blueprint(user_bp)
+
+
 @app.route("/")
 def home():
     return "Server is running"
