@@ -1,34 +1,37 @@
 import re
-from datetime import datetime
 
 def validate_user(data):
     errors = {}
     
-    # name
-    if not data.get("name") or not str(data.get("name")).strip():
-        errors["name"] = "Name is required"
-        
-    # age
-    age = data.get("age")
-    if age is None:
-        errors["age"] = "Age is required"
-    elif not isinstance(age, (int, float)):
-        errors["age"] = "Age must be a number"
-    elif not (0 <= age <= 120):
-        errors["age"] = "Age must be between 0 and 120"
-        
-    # mobile
-    mobile = str(data.get("mobile", ""))
-    if not re.match(r"^[0-9]{10}$", mobile):
-        errors["mobile"] = "Mobile must be exactly 10 digits"
-        
     # email
-    email = str(data.get("email", ""))
+    email = str(data.get("email", "")).strip()
     if not re.match(r"^\S+@\S+\.\S+$", email):
-        errors["email"] = "Invalid email address"
+        errors["email"] = "Enter a valid email address"
         
-    # address
-    if not data.get("address") or not str(data.get("address")).strip():
-        errors["address"] = "Address is required"
+    # full name
+    if not str(data.get("fullName", "")).strip():
+        errors["fullName"] = "Full name is required"
+        
+    # mobile number
+    mobile = str(data.get("mobile", "")).strip()
+    if not re.match(r"^[0-9]{10}$", mobile):
+        errors["mobile"] = "Mobile number must be exactly 10 digits"
+        
+    # alternate mobile — optional but if provided must be 10 digits
+    altMobile = str(data.get("altMobile", "")).strip()
+    if altMobile and not re.match(r"^[0-9]{10}$", altMobile):
+        errors["altMobile"] = "Alternate mobile must be exactly 10 digits"
+        
+    # college
+    if not str(data.get("college", "")).strip():
+        errors["college"] = "College name is required"
+        
+    # course
+    if not str(data.get("course", "")).strip():
+        errors["course"] = "Course is required"
+        
+    # interested country
+    if not str(data.get("interestedCountry", "")).strip():
+        errors["interestedCountry"] = "Please enter a country you are interested in"
         
     return errors
